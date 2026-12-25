@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 
 <html lang="th">
@@ -10,445 +8,733 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Happy Birthday Prite 💗</title>
+<title>Happy Birthday Prite ♡</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
 
-*{box-sizing:border-box}
+:root {
 
-body{
+  --pink: #ff9fc8;
 
- margin:0;
+  --light-pink: #ffe1ed;
 
- min-height:100vh;
+  --deep-pink: #e86d9e;
 
- color:white;
+  --purple: #d9b9ff;
 
- font-family:'Kanit',sans-serif;
-
- text-align:center;
-
- background:
-
- radial-gradient(circle at 20% 20%,#593a83,transparent 40%),
-
- radial-gradient(circle at 80% 80%,#792f73,transparent 40%),
-
- linear-gradient(135deg,#100b28,#28133f);
-
- overflow-x:hidden;
+  --gold: #ffe5b5;
 
 }
 
-.page{
+* { box-sizing: border-box; }
 
- min-height:100vh;
+body {
 
- display:none;
+  margin: 0;
 
- align-items:center;
+  min-height: 100vh;
 
- justify-content:center;
+  color: #fff;
 
- flex-direction:column;
+  font-family: Kanit, sans-serif;
 
- padding:25px;
+  background:
 
-}
+    radial-gradient(ellipse at top, #ffb9d5 0%, transparent 45%),
 
-.page.active{display:flex;animation:fade .8s}
+    linear-gradient(145deg, #f9a9ca, #c98cbd, #8f6b9f);
 
-@keyframes fade{
-
- from{opacity:0;transform:translateY(20px)}
-
- to{opacity:1;transform:translateY(0)}
+  overflow-x: hidden;
 
 }
 
-.card{
+button { font-family: inherit; cursor: pointer; }
 
- width:min(650px,95%);
+.stars, .hearts {
 
- padding:30px;
+  position: fixed;
 
- border:1px solid #ffffff44;
+  inset: 0;
 
- border-radius:30px;
+  pointer-events: none;
 
- background:#ffffff12;
-
- backdrop-filter:blur(15px);
-
- box-shadow:0 20px 60px #0005;
+  overflow: hidden;
 
 }
 
-h1,h2{font-family:'Itim',cursive}
+.star {
 
-h1{font-size:clamp(38px,8vw,65px);color:#ffc8e1}
+  position: absolute;
 
-h2{font-size:38px;color:#ffdaed}
+  width: 3px;
 
-p{line-height:1.9;color:#f7e5f2}
+  height: 3px;
 
-button{
+  background: white;
 
- padding:13px 25px;
+  border-radius: 50%;
 
- border:0;
+  box-shadow: 0 0 10px white;
 
- border-radius:30px;
-
- background:linear-gradient(100deg,#ffdca5,#ff8fbd,#c7aaff);
-
- color:#321338;
-
- font-size:16px;
-
- font-weight:bold;
-
- cursor:pointer;
-
- margin:8px;
-
- transition:.3s;
+  animation: twinkle 2s infinite alternate;
 
 }
 
-button:hover{transform:translateY(-4px)}
+@keyframes twinkle {
 
-input{
-
- padding:13px;
-
- border-radius:30px;
-
- border:1px solid #ffc8e1;
-
- background:#21143c;
-
- color:white;
-
- text-align:center;
-
- font-size:17px;
+  to { opacity: .2; transform: scale(.5); }
 
 }
 
-.hero{font-size:85px;animation:float 3s infinite}
+.float {
 
-@keyframes float{50%{transform:translateY(-15px)}}
+  position: absolute;
 
-/* Gift box */
+  bottom: -40px;
 
-.gift-stage{height:300px;display:grid;place-items:center;perspective:1000px}
+  color: #fff0f6;
 
-.gift{
-
- position:relative;
-
- width:200px;
-
- height:180px;
-
- cursor:pointer;
-
- transform-style:preserve-3d;
-
- animation:float 3s infinite;
+  animation: rise linear infinite;
 
 }
 
-.box{
+@keyframes rise {
 
- position:absolute;
-
- bottom:0;
-
- width:200px;
-
- height:130px;
-
- background:linear-gradient(135deg,#ff9ac5,#db4d98);
-
- border-radius:8px;
+  to { transform: translateY(-110vh) rotate(30deg); opacity: 0; }
 
 }
 
-.box:before{
+main { position: relative; z-index: 1; }
 
- content:"";
+.screen {
 
- position:absolute;
+  min-height: 100svh;
 
- left:80px;
+  display: none;
 
- width:40px;
+  align-items: center;
 
- height:100%;
+  justify-content: center;
 
- background:#ffe9a7;
+  padding: 25px 16px;
 
-}
-
-.lid{
-
- position:absolute;
-
- top:15px;
-
- left:-10px;
-
- width:220px;
-
- height:40px;
-
- background:#ff75b0;
-
- border-radius:7px;
-
- transition:1s;
-
- transform-origin:left bottom;
-
- z-index:3;
+  text-align: center;
 
 }
 
-.lid:before{
+.screen.active {
 
- content:"";
+  display: flex;
 
- position:absolute;
-
- left:90px;
-
- width:40px;
-
- height:100%;
-
- background:#ffe9a7;
+  animation: appear .7s ease;
 
 }
 
-.bow{
+@keyframes appear {
 
- position:absolute;
+  from { opacity: 0; transform: translateY(15px); }
 
- top:-30px;
-
- left:80px;
-
- width:60px;
-
- height:35px;
-
- border:9px solid #ffe9a7;
-
- border-radius:50%;
+  to { opacity: 1; transform: none; }
 
 }
 
-.gift.open .lid{
+.panel {
 
- transform:rotate(-130deg) translateY(-50px);
+  width: min(900px, 100%);
 
-}
+  padding: clamp(25px, 5vw, 55px);
 
-/* Cake */
+  border: 1px solid #ffffff9c;
 
-.cake-area{display:none;animation:pop 1s}
+  border-radius: 32px;
 
-@keyframes pop{
+  background: linear-gradient(135deg, #ffffff65, #ffffff25);
 
- from{transform:translateY(150px) scale(.3);opacity:0}
+  box-shadow: 0 25px 80px #7d3d6755;
 
- to{transform:translateY(0) scale(1);opacity:1}
-
-}
-
-.cake{
-
- position:relative;
-
- width:210px;
-
- height:120px;
-
- margin:60px auto 20px;
-
- border-radius:15px;
-
- background:linear-gradient(120deg,#ffb7d2,#ff68a9);
-
- box-shadow:0 15px 0 #9f3b77;
+  backdrop-filter: blur(18px);
 
 }
 
-.cake:before{
+.kicker {
 
- content:"";
+  letter-spacing: .2em;
 
- position:absolute;
+  color: #fff5d8;
 
- top:-18px;
-
- width:100%;
-
- height:40px;
-
- background:#fff0f6;
-
- border-radius:50%;
+  font-size: .8rem;
 
 }
 
-.candle{
+h1, h2 {
 
- position:absolute;
-
- top:-75px;
-
- left:96px;
-
- width:18px;
-
- height:60px;
-
- background:repeating-linear-gradient(45deg,#fff 0 8px,#ff88b7 8px 16px);
-
- border-radius:5px;
+  font-family: "Playfair Display", serif;
 
 }
 
-.flame{
+h1 {
 
- position:absolute;
+  font-size: clamp(2.7rem, 8vw, 5.3rem);
 
- top:-25px;
+  line-height: 1.1;
 
- left:3px;
+  margin: 15px 0;
 
- width:12px;
+  color: white;
 
- height:23px;
-
- background:#ffcf56;
-
- border-radius:50%;
-
- box-shadow:0 0 20px #ffbd43;
-
- animation:flicker .4s infinite alternate;
+  text-shadow: 0 0 25px #ff72b4aa;
 
 }
 
-@keyframes flicker{
+h2 {
 
- to{transform:scale(.8) rotate(10deg)}
+  font-size: clamp(2rem, 5vw, 3.2rem);
 
-}
-
-.flame.out{display:none}
-
-/* Letter */
-
-.letter{
-
- background:#fff6f8;
-
- color:#753d61;
-
- border-radius:20px;
-
- padding:25px;
-
- max-width:500px;
-
- margin:20px auto;
+  color: white;
 
 }
 
-.letter p{color:#753d61;white-space:pre-line}
+p { line-height: 1.9; color: #fff8fc; }
 
-/* Gallery */
+.btn {
 
-.gallery{
+  border: 1px solid #fff;
 
- display:grid;
+  border-radius: 100px;
 
- grid-template-columns:repeat(2,1fr);
+  padding: 13px 26px;
 
- gap:12px;
+  color: #a34470;
 
- margin:20px auto;
+  background: linear-gradient(110deg, #fff0f6, #ffb5d2, #ffe4bd);
 
-}
+  font-weight: 600;
 
-.gallery img{
+  box-shadow: 0 8px 25px #d84e8b55;
 
- width:100%;
-
- aspect-ratio:1;
-
- object-fit:cover;
-
- border:6px solid white;
-
- border-radius:12px;
+  transition: .25s;
 
 }
 
-.photo{
+.btn:hover {
 
- padding:12px;
+  transform: translateY(-4px) scale(1.04);
 
- background:#ffffff18;
-
- border-radius:12px;
+  box-shadow: 0 12px 30px #d84e8b88;
 
 }
 
-.photo input{width:100%;font-size:12px}
+.ghost {
 
-.star{
+  color: white;
 
- position:fixed;
+  background: #ffffff22;
 
- pointer-events:none;
-
- animation:rise 7s linear forwards;
+  border: 1px solid #fff;
 
 }
 
-@keyframes rise{
+.actions {
 
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+  display: flex;
 
-}
+  justify-content: center;
 
-.confetti{
+  flex-wrap: wrap;
 
- position:fixed;
+  gap: 12px;
 
- top:-20px;
-
- width:10px;
-
- height:15px;
-
- animation:fall 4s linear forwards;
-
- pointer-events:none;
+  margin-top: 25px;
 
 }
 
-@keyframes fall{
+.field {
 
- to{transform:translateY(110vh) rotate(900deg);opacity:0}
+  display: block;
+
+  width: min(300px, 100%);
+
+  margin: 20px auto;
+
+  padding: 14px 18px;
+
+  border-radius: 100px;
+
+  border: 1px solid #fff;
+
+  background: #fff;
+
+  color: #a34470;
+
+  text-align: center;
+
+  font: inherit;
+
+}
+
+.hint { color: #fff4fa; font-size: .85rem; }
+
+/* กล่องของขวัญ */
+
+.gift-scene {
+
+  height: 290px;
+
+  display: grid;
+
+  place-items: center;
+
+  perspective: 900px;
+
+}
+
+.gift {
+
+  position: relative;
+
+  width: 180px;
+
+  height: 145px;
+
+  cursor: pointer;
+
+  animation: bob 3s ease-in-out infinite;
+
+}
+
+.box {
+
+  position: absolute;
+
+  bottom: 0;
+
+  width: 180px;
+
+  height: 120px;
+
+  border: 2px solid #fff0f7;
+
+  border-radius: 10px;
+
+  background: linear-gradient(120deg, #ff78ae, #ed9ac9);
+
+  box-shadow: 0 20px 40px #803d6855;
+
+}
+
+.box:before {
+
+  content: "";
+
+  position: absolute;
+
+  left: 72px;
+
+  width: 32px;
+
+  height: 100%;
+
+  background: #ffe8bd;
+
+}
+
+.lid {
+
+  position: absolute;
+
+  z-index: 2;
+
+  top: 0;
+
+  left: -12px;
+
+  width: 204px;
+
+  height: 35px;
+
+  border: 2px solid #fff;
+
+  border-radius: 8px;
+
+  background: linear-gradient(120deg, #ffc0dc, #ff8fbd);
+
+  transform-origin: 10% 100%;
+
+  transition: transform 1s;
+
+}
+
+.bow {
+
+  position: absolute;
+
+  z-index: 3;
+
+  top: -23px;
+
+  left: 72px;
+
+  width: 38px;
+
+  height: 25px;
+
+  border: 8px solid #ffe7b5;
+
+  border-radius: 50% 50% 0 50%;
+
+  transform: rotate(25deg);
+
+}
+
+.gift.open .lid {
+
+  transform: translate(-18px, -105px) rotate(-28deg);
+
+}
+
+@keyframes bob {
+
+  50% { transform: translateY(-13px) rotateY(7deg); }
+
+}
+
+/* เค้กวันเกิด */
+
+.cake {
+
+  display: none;
+
+  position: relative;
+
+  width: 190px;
+
+  height: 150px;
+
+  margin: auto;
+
+  animation: pop .8s cubic-bezier(.2,1.5,.5,1);
+
+}
+
+.cake.show { display: block; }
+
+@keyframes pop {
+
+  from { transform: translateY(90px) scale(.3); opacity: 0; }
+
+  to { transform: none; opacity: 1; }
+
+}
+
+.cakebody {
+
+  position: absolute;
+
+  top: 53px;
+
+  left: 20px;
+
+  width: 150px;
+
+  height: 75px;
+
+  border-radius: 0 0 22px 22px;
+
+  background: linear-gradient(#ffb4d2, #e86d9e);
+
+  box-shadow: inset 0 -12px #d95491;
+
+}
+
+.caketop {
+
+  position: absolute;
+
+  top: 35px;
+
+  left: 20px;
+
+  width: 150px;
+
+  height: 38px;
+
+  border-radius: 50%;
+
+  background: #fff0f6;
+
+  border: 4px solid white;
+
+}
+
+.number-candles {
+
+  position: absolute;
+
+  z-index: 3;
+
+  top: -2px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+
+  gap: 7px;
+
+}
+
+.num-candle {
+
+  position: relative;
+
+  font-size: 43px;
+
+  font-weight: 600;
+
+  color: #ff70aa;
+
+  text-shadow: 0 2px white, 0 0 12px #ffadd2;
+
+}
+
+.num-candle:nth-child(2) { color: #c58ae8; }
+
+.flame {
+
+  position: absolute;
+
+  top: -23px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 16px;
+
+  height: 22px;
+
+  background: radial-gradient(ellipse, #fff8b5 0 20%, #ffb13d 45%, #ff6c38 70%, transparent 72%);
+
+  filter: drop-shadow(0 0 12px #ffb94d);
+
+  border-radius: 50%;
+
+  animation: flicker .18s infinite alternate;
+
+}
+
+.flame.out { display: none; }
+
+@keyframes flicker {
+
+  to { transform: translateX(-50%) rotate(7deg) scale(.9); }
+
+}
+
+/* จดหมาย */
+
+.letter {
+
+  max-width: 680px;
+
+  margin: auto;
+
+  text-align: left;
+
+  padding: 26px;
+
+  border-radius: 20px;
+
+  background: #fff5f8;
+
+  color: #9e5275;
+
+  line-height: 2;
+
+  box-shadow: 0 12px 35px #a34c7555;
+
+}
+
+.letter p { color: #9e5275; }
+
+/* รูปภาพ */
+
+.photo-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+
+  gap: 12px;
+
+  margin: 24px 0;
+
+}
+
+.photo {
+
+  aspect-ratio: 1;
+
+  border-radius: 18px;
+
+  border: 2px dashed #fff;
+
+  background: #ffffff35;
+
+  display: grid;
+
+  place-items: center;
+
+  overflow: hidden;
+
+}
+
+.photo img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+}
+
+.photo input { display: none; }
+
+.photo label { cursor: pointer; padding: 10px; }
+
+.timeline {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+
+  gap: 12px;
+
+  margin: 25px 0;
+
+}
+
+.memory {
+
+  padding: 18px;
+
+  border: 1px solid #ffffff88;
+
+  border-radius: 18px;
+
+  background: #ffffff25;
+
+}
+
+.memory b { color: #fff0c9; }
+
+.heart {
+
+  font-size: 5rem;
+
+  filter: drop-shadow(0 0 25px #ff8dc5);
+
+  animation: beat 1.2s infinite;
+
+}
+
+@keyframes beat {
+
+  50% { transform: scale(1.16); }
+
+}
+
+.confetti {
+
+  position: fixed;
+
+  top: -20px;
+
+  width: 9px;
+
+  height: 14px;
+
+  z-index: 5;
+
+  animation: fall 3.8s linear forwards;
+
+}
+
+@keyframes fall {
+
+  to { transform: translateY(110vh) rotate(800deg); opacity: 0; }
+
+}
+
+.nav {
+
+  position: fixed;
+
+  bottom: 14px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 4;
+
+  display: none;
+
+  gap: 5px;
+
+  padding: 7px;
+
+  background: #b94f80cc;
+
+  border: 1px solid #ffffff88;
+
+  border-radius: 99px;
+
+}
+
+.nav.show { display: flex; }
+
+.nav button {
+
+  border: 0;
+
+  background: transparent;
+
+  color: white;
+
+  padding: 8px 10px;
+
+  border-radius: 30px;
+
+}
+
+footer {
+
+  position: relative;
+
+  z-index: 1;
+
+  text-align: center;
+
+  color: #fff0f7;
+
+  padding: 18px;
+
+  font-size: .85rem;
+
+}
+
+@media(max-width:520px) {
+
+  .panel { border-radius: 22px; }
+
+  .nav { max-width: 96%; overflow: auto; }
+
+  .nav button { white-space: nowrap; font-size: .78rem; }
 
 }
 
@@ -458,481 +744,473 @@ input{
 
 <body>
 
-<!-- PASSWORD -->
+<div class="stars" id="stars"></div>
 
-<section class="page active" id="lock">
+<div class="hearts" id="hearts"></div>
 
- <div class="card">
+<main>
 
-  <div class="hero">💌</div>
+<!-- หน้าใส่รหัสผ่าน -->
 
-  <h1>Hey, Prite!</h1>
+<section class="screen active" id="lock">
 
-  <p>มีของขวัญพิเศษเตรียมไว้ให้เธอ<br>ใส่รหัสลับก่อนเข้าไปดูนะ 💗</p>
+<div class="panel">
 
-  <input id="password" type="password" placeholder="Secret Password">
+<div class="kicker">A LITTLE UNIVERSE MADE FOR YOU</div>
 
-  <p id="error"></p>
+<div style="font-size:3rem;margin:18px">🎀🌷</div>
 
-  <button onclick="unlock()">Unlock My Surprise ✨</button>
+<h1>For My Prite</h1>
 
- </div>
+<p>มีบางอย่างรอเธออยู่ในจักรวาลสีชมพูแห่งนี้ ♡</p>
 
-</section>
+<input class="field" id="password" type="password" placeholder="Enter our secret password">
 
-<!-- WELCOME -->
+<button class="btn" onclick="unlock()">Unlock my surprise 💗</button>
 
-<section class="page" id="welcome">
+<p class="hint" id="error">hint: ชื่อของเธอ ภาษาอังกฤษตัวพิมพ์เล็ก</p>
 
- <div class="card">
-
-  <div class="hero">🎂</div>
-
-  <h1>Happy Birthday Prite!</h1>
-
-  <p>วันนี้เป็นวันพิเศษของคนพิเศษที่สุด</p>
-
-  <p>พร้อมรับเซอร์ไพรส์หรือยัง? 💗</p>
-
-  <button onclick="go('giftPage')">Let's Start →</button>
-
- </div>
+</div>
 
 </section>
 
-<!-- GIFT -->
+<!-- หน้าต้อนรับ -->
 
-<section class="page" id="giftPage">
+<section class="screen" id="welcome">
 
- <div class="card">
+<div class="panel">
 
-  <h2>Your Special Gift 🎁</h2>
+<div class="kicker">THE UNIVERSE IS CELEBRATING YOU</div>
 
-  <p>แตะกล่องของขวัญเพื่อเปิดดูสิ!</p>
+<h1>Happy Birthday<br><span style="color:#ffe5ef">Prite!</span></h1>
 
-  <div class="gift-stage">
+<p>วันนี้เป็นวันพิเศษ เพราะเป็นวันที่คนพิเศษคนหนึ่งได้เกิดมา<br>พร้อมจะเปิดประตูสู่เซอร์ไพรส์หรือยัง?</p>
 
-   <div class="gift" id="gift" onclick="openGift()">
+<button class="btn" onclick="go('gift')">เริ่มเซอร์ไพรส์ ♡</button>
 
-    <div class="lid"><div class="bow"></div></div>
-
-    <div class="box"></div>
-
-   </div>
-
-  </div>
-
-  <p id="giftText">A surprise is waiting...</p>
-
-  <div class="cake-area" id="cakeArea">
-
-   <h1>Surprise!!</h1>
-
-   <div class="cake">
-
-    <div class="candle">
-
-     <div class="flame" id="flame"></div>
-
-    </div>
-
-   </div>
-
-   <p>อธิษฐานแล้วเป่าเทียนเลยนะ!</p>
-
-   <button onclick="blow()">เป่าเทียน 🕯️</button>
-
-   <button onclick="startMic()">🎤 เป่าด้วยเสียง</button>
-
-   <p id="blowText"></p>
-
-  </div>
-
- </div>
+</div>
 
 </section>
 
-<!-- LETTER -->
+<!-- กล่องของขวัญ -->
 
-<section class="page" id="letterPage">
+<section class="screen" id="gift">
 
- <div class="card">
+<div class="panel">
 
-  <div class="hero">💌</div>
+<div class="kicker">CHAPTER 01 · THE MAGIC GIFT</div>
 
-  <h1>To My Love</h1>
+<h2>ของขวัญชิ้นนี้เป็นของเธอ 🎁</h2>
 
-  <div class="letter">
+<p>แตะที่กล่องของขวัญเพื่อเปิดดูสิ่งที่ซ่อนอยู่ข้างใน</p>
 
-   <p>
+<div class="gift-scene">
 
-สุขสันต์วันเกิดนะ Prite 💗
+<div class="gift" id="gift" onclick="openGift()">
 
-ขอให้ปีนี้เป็นปีที่ดีของเธอ
+<div class="box"></div>
 
-ขอให้ทุกสิ่งที่ตั้งใจประสบความสำเร็จ
+<div class="lid"></div>
 
-มีรอยยิ้มในทุก ๆ วัน
+<div class="bow"></div>
 
-เหนื่อยเมื่อไหร่ก็ขอให้ได้พัก
+</div>
 
-และอยากให้รู้ว่ายังมีคนคนหนึ่ง
+</div>
 
-ที่คอยเป็นกำลังใจให้เธอเสมอ
+<div class="cake" id="cake">
 
-ขอบคุณที่เข้ามาเป็นความสุขนะ
+<div class="number-candles">
 
-ขอให้เราได้สร้างความทรงจำดี ๆ
+<span class="num-candle">2<div class="flame" id="flame2"></div></span>
 
-ด้วยกันไปอีกนานเลย
+<span class="num-candle">7<div class="flame" id="flame7"></div></span>
 
-รักนะ ❤️
+</div>
 
-   </p>
+<div class="caketop"></div>
 
-  </div>
+<div class="cakebody"></div>
 
-  <button onclick="go('galleryPage')">Our Memories 📸</button>
+</div>
 
- </div>
+<p id="cakeText" class="hint">เปิดกล่องก่อน แล้วเค้กจะปรากฏขึ้นมา 🎂</p>
 
-</section>
+<div class="actions">
 
-<!-- GALLERY -->
+<button class="btn ghost" onclick="blow()">เป่าเทียน 🎤</button>
 
-<section class="page" id="galleryPage">
+<button class="btn" onclick="go('letter')">อ่านจดหมาย →</button>
 
- <div class="card">
+</div>
 
-  <h1>Our Memories 📸</h1>
-
-  <p>รูปภาพความทรงจำของเราสองคน</p>
-
-  <div class="gallery">
-
-   <div class="photo">
-
-    <img id="img1" src="" alt="Memory 1">
-
-    <input type="file" accept="image/*" onchange="photo(event,'img1')">
-
-   </div>
-
-   <div class="photo">
-
-    <img id="img2" src="" alt="Memory 2">
-
-    <input type="file" accept="image/*" onchange="photo(event,'img2')">
-
-   </div>
-
-   <div class="photo">
-
-    <img id="img3" src="" alt="Memory 3">
-
-    <input type="file" accept="image/*" onchange="photo(event,'img3')">
-
-   </div>
-
-   <div class="photo">
-
-    <img id="img4" src="" alt="Memory 4">
-
-    <input type="file" accept="image/*" onchange="photo(event,'img4')">
-
-   </div>
-
-  </div>
-
-  <button onclick="go('timelinePage')">Our Story →</button>
-
- </div>
+</div>
 
 </section>
 
-<!-- TIMELINE -->
+<!-- จดหมาย -->
 
-<section class="page" id="timelinePage">
+<section class="screen" id="letter">
 
- <div class="card">
+<div class="panel">
 
-  <h1>Our Story ✨</h1>
+<div class="kicker">CHAPTER 02 · A LETTER FOR YOU</div>
 
-  <div class="letter">
+<h2>ถึง Prite ♡</h2>
 
-   <p>💗 Chapter 01 — วันที่เราได้รู้จักกัน</p>
+<div class="letter">
 
-   <p>🌸 Chapter 02 — วันที่มีความทรงจำร่วมกัน</p>
+<p>สุขสันต์วันเกิดนะคนเก่ง 💗</p>
 
-   <p>💌 Chapter 03 — วันนี้ วันเกิดของเธอ</p>
+<p>ขอให้ปีนี้เป็นปีที่ใจดีกับเธอมาก ๆ ขอให้ทุกวันที่ตื่นมามีเรื่องเล็ก ๆ ให้ยิ้มได้เสมอ ขอให้สิ่งที่ตั้งใจค่อย ๆ กลายเป็นจริง และไม่ว่าจะเจอเรื่องอะไร ขอให้เธอผ่านมันไปได้อย่างเข้มแข็ง</p>
 
-   <p>⭐ Chapter 04 — ยังมีเรื่องราวอีกมากมายรอเราอยู่</p>
+<p>ขอบคุณที่เป็นเธอในแบบที่เธอเป็น ขอให้มีความสุขมาก ๆ ในทุกช่วงเวลาของชีวิต และอย่าลืมใจดีกับตัวเองเยอะ ๆ นะ</p>
 
-  </div>
+<p style="text-align:right">
 
-  <button onclick="go('cakePage')">One More Surprise →</button>
+ด้วยความรักจาก<br>
 
- </div>
+<strong>Cholada Phusiri ♡</strong>
 
-</section>
+</p>
 
-<!-- CAKE GAME -->
+</div>
 
-<section class="page" id="cakePage">
+<button class="btn" onclick="go('memories')">ไปดูความทรงจำ →</button>
 
- <div class="card">
-
-  <h1>One More Wish 🍰</h1>
-
-  <p>แตะเค้กเพื่อรับคำอวยพรพิเศษ</p>
-
-  <div style="font-size:120px;cursor:pointer" onclick="wish()">🎂</div>
-
-  <h2 id="wishText">Make a wish!</h2>
-
-  <button onclick="go('finalPage')">Final Surprise 💖</button>
-
- </div>
+</div>
 
 </section>
 
-<!-- FINAL -->
+<!-- แกลเลอรี -->
 
-<section class="page" id="finalPage">
+<section class="screen" id="memories">
 
- <div class="card">
+<div class="panel">
 
-  <div class="hero">💖</div>
+<div class="kicker">CHAPTER 03 · OUR LITTLE MOMENTS</div>
 
-  <h1>Happy Birthday Prite!</h1>
+<h2>เก็บช่วงเวลาดี ๆ ไว้ตรงนี้ 📸</h2>
 
-  <p>
+<p>แตะกรอบเพื่อเลือกรูปภาพจากเครื่อง</p>
 
-   ขอให้เธอมีความสุขมาก ๆ<br>
+<div class="photo-grid" id="photos"></div>
 
-   ขอให้ทุกวันเต็มไปด้วยรอยยิ้ม<br>
+<button class="btn" onclick="go('wishes')">คำอวยพรต่อไป →</button>
 
-   ขอให้ได้พบเจอแต่สิ่งดี ๆ<br>
-
-   และขอให้ปีนี้เป็นปีที่ดีที่สุดของเธอ
-
-  </p>
-
-  <h2>With All My Love ♡</h2>
-
-  <button onclick="fireworks()">🎆 จุดพลุอีกครั้ง</button>
-
-  <button onclick="location.reload()">เริ่มใหม่ ↻</button>
-
- </div>
+</div>
 
 </section>
+
+<!-- คำอวยพร -->
+
+<section class="screen" id="wishes">
+
+<div class="panel">
+
+<div class="kicker">CHAPTER 04 · WISHES FROM THE STARS</div>
+
+<h2>คำอวยพรจากจักรวาล ✨</h2>
+
+<div class="timeline">
+
+<div class="memory">
+
+<div style="font-size:2rem">🌷</div>
+
+<b>Love</b>
+
+<p>ขอให้ถูกรักอย่างอ่อนโยน และได้รักตัวเองในทุกวัน</p>
+
+</div>
+
+<div class="memory">
+
+<div style="font-size:2rem">🌟</div>
+
+<b>Dreams</b>
+
+<p>ขอให้ความฝันทุกข้อค่อย ๆ เข้าใกล้ความจริง</p>
+
+</div>
+
+<div class="memory">
+
+<div style="font-size:2rem">🍀</div>
+
+<b>Happiness</b>
+
+<p>ขอให้โชคดีมีเรื่องน่ายินดีเข้ามาเสมอ</p>
+
+</div>
+
+<div class="memory">
+
+<div style="font-size:2rem">🧸</div>
+
+<b>Peace</b>
+
+<p>ขอให้มีวันที่สบายใจ และพื้นที่ปลอดภัยให้พักเสมอ</p>
+
+</div>
+
+</div>
+
+<button class="btn" onclick="go('final')">เซอร์ไพรส์สุดท้าย →</button>
+
+</div>
+
+</section>
+
+<!-- หน้าสุดท้าย -->
+
+<section class="screen" id="final">
+
+<div class="panel">
+
+<div class="heart">💗</div>
+
+<div class="kicker">ONE MORE THING...</div>
+
+<h1>Happy Birthday,<br>Prite.</h1>
+
+<p>ขอให้โลกใบนี้ใจดีกับเธอ<br>และขอให้รอยยิ้มของเธอสดใสแบบนี้ไปนาน ๆ</p>
+
+<h2 style="color:#fff0f6">You deserve all the beautiful things.</h2>
+
+<p>With love,</p>
+
+<h2 style="color:#ffe5bd">Cholada Phusiri ♡</h2>
+
+<div class="actions">
+
+<button class="btn" onclick="celebrate()">จุดพลุฉลองอีกครั้ง 🎆</button>
+
+<button class="btn ghost" onclick="go('welcome')">เริ่มดูใหม่อีกครั้ง ↻</button>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<div class="nav" id="nav">
+
+<button onclick="go('welcome')">Home</button>
+
+<button onclick="go('gift')">Gift</button>
+
+<button onclick="go('letter')">Letter</button>
+
+<button onclick="go('memories')">Photos</button>
+
+<button onclick="go('final')">Final</button>
+
+</div>
+
+<footer>Made with ♡ by Cholada Phusiri for Prite</footer>
 
 <script>
 
-const PASSWORD="prite";
+// เปลี่ยนรหัสผ่านได้ตรงนี้
 
-function go(id){
+const SECRET_PASSWORD = "prite";
 
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+const ids = ["lock","welcome","gift","letter","memories","wishes","final"];
 
- document.getElementById(id).classList.add('active');
+let opened = false;
 
- window.scrollTo(0,0);
+function unlock() {
 
-}
+  if (document.getElementById("password").value === SECRET_PASSWORD) {
 
-function unlock(){
+    go("welcome");
 
- if(document.getElementById('password').value===PASSWORD){
+  } else {
 
-  go('welcome');
+    document.getElementById("error").textContent = "รหัสยังไม่ถูกนะ ลองอีกครั้งน้า ♡";
 
- }else{
-
-  document.getElementById('error').textContent='รหัสไม่ถูกต้อง ลองอีกครั้งนะ 💗';
-
- }
-
-}
-
-let opened=false;
-
-function openGift(){
-
- if(opened)return;
-
- opened=true;
-
- document.getElementById('gift').classList.add('open');
-
- document.getElementById('giftText').textContent='กำลังเปิดของขวัญ... ✨';
-
- setTimeout(()=>{
-
-  document.getElementById('cakeArea').style.display='block';
-
-  confetti();
-
- },1000);
-
-}
-
-function blow(){
-
- document.getElementById('flame').classList.add('out');
-
- document.getElementById('blowText').textContent='เย้! ขอให้ทุกคำอธิษฐานเป็นจริง 🎉';
-
- confetti();
-
- setTimeout(()=>go('letterPage'),2500);
-
-}
-
-async function startMic(){
-
- try{
-
-  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-
-  const ctx=new AudioContext();
-
-  const analyser=ctx.createAnalyser();
-
-  const source=ctx.createMediaStreamSource(stream);
-
-  source.connect(analyser);
-
-  analyser.fftSize=256;
-
-  const data=new Uint8Array(analyser.frequencyBinCount);
-
-  let count=0;
-
-  document.getElementById('blowText').textContent='ลองเป่าใส่ไมโครโฟนเลย! 🎤';
-
-  function listen(){
-
-   analyser.getByteFrequencyData(data);
-
-   const volume=data.reduce((a,b)=>a+b,0)/data.length;
-
-   count=volume>35?count+1:0;
-
-   if(count>5){
-
-    stream.getTracks().forEach(t=>t.stop());
-
-    ctx.close();
-
-    blow();
-
-   }else{
-
-    requestAnimationFrame(listen);
-
-   }
+    document.getElementById("password").value = "";
 
   }
 
-  listen();
+}
 
- }catch(e){
+document.getElementById("password").addEventListener("keydown", e => {
 
-  alert('กรุณาอนุญาตให้ใช้ไมโครโฟน');
+  if (e.key === "Enter") unlock();
 
- }
+});
+
+function go(id) {
+
+  ids.forEach(x => {
+
+    document.getElementById(x).classList.toggle("active", x === id);
+
+  });
+
+  document.getElementById("nav").classList.toggle("show", id !== "lock");
+
+  window.scrollTo({top:0, behavior:"smooth"});
+
+  if (id === "final") confetti(90);
 
 }
 
-function photo(event,id){
+function openGift() {
 
- const file=event.target.files[0];
+  if (opened) return;
 
- if(file){
+  opened = true;
 
-  document.getElementById(id).src=URL.createObjectURL(file);
+  document.getElementById("gift").classList.add("open");
 
- }
+  setTimeout(() => {
 
-}
+    document.getElementById("cake").classList.add("show");
 
-const wishes=[
+    document.getElementById("cakeText").textContent =
 
- 'ขอให้สุขภาพแข็งแรง 💗',
+      "อธิษฐานหนึ่งข้อ แล้วเป่าเทียนเลข 27 ได้เลย ✨";
 
- 'ขอให้ประสบความสำเร็จทุกเรื่อง ✨',
+    confetti(55);
 
- 'ขอให้มีความสุขในทุกวัน 🌸',
-
- 'ขอให้เจอแต่คนที่รักและหวังดี 💕',
-
- 'ขอให้ปีนี้เป็นปีที่ดีที่สุด!'
-
-];
-
-function wish(){
-
- const random=Math.floor(Math.random()*wishes.length);
-
- document.getElementById('wishText').textContent=wishes[random];
-
- confetti();
+  }, 650);
 
 }
 
-function confetti(){
+function blow() {
 
- const colors=['#ff8fbd','#ffd98b','#c9a7ff','#ffffff'];
+  if (!opened) {
 
- for(let i=0;i<100;i++){
+    document.getElementById("cakeText").textContent =
 
-  const el=document.createElement('div');
+      "เปิดกล่องของขวัญก่อนน้า 🎁";
 
-  el.className='confetti';
+    return;
 
-  el.style.left=Math.random()*100+'vw';
+  }
 
-  el.style.background=colors[i%4];
+  document.getElementById("flame2").classList.add("out");
 
-  el.style.animationDelay=Math.random()*2+'s';
+  document.getElementById("flame7").classList.add("out");
 
-  document.body.appendChild(el);
+  document.getElementById("cakeText").textContent =
 
-  setTimeout(()=>el.remove(),6000);
+    "คำอธิษฐานของเธอจะค่อย ๆ เป็นจริงนะ 💫";
 
- }
-
-}
-
-function fireworks(){
-
- confetti();
+  confetti(65);
 
 }
 
-// Floating hearts
+function confetti(n=60) {
 
-setInterval(()=>{
+  const colors = ["#ff9ecb","#ffe3a1","#c5a7ff","#fff","#ff70aa"];
 
- const h=document.createElement('div');
+  for (let i=0; i<n; i++) {
 
- h.className='star';
+    let e = document.createElement("i");
 
- h.textContent=['💗','✨','🌸','💕'][Math.floor(Math.random()*4)];
+    e.className = "confetti";
 
- h.style.left=Math.random()*100+'vw';
+    e.style.left = Math.random()*100 + "vw";
 
- h.style.bottom='-30px';
+    e.style.background = colors[Math.floor(Math.random()*colors.length)];
 
- h.style.fontSize='22px';
+    e.style.animationDelay = Math.random() + "s";
 
- document.body.appendChild(h);
+    document.body.appendChild(e);
 
- setTimeout(()=>h.remove(),7000);
+    setTimeout(() => e.remove(), 5000);
 
-},800);
+  }
+
+}
+
+function celebrate() {
+
+  confetti(180);
+
+}
+
+// ดาวระยิบระยับ
+
+for (let i=0; i<90; i++) {
+
+  let s = document.createElement("i");
+
+  s.className = "star";
+
+  s.style.left = Math.random()*100 + "%";
+
+  s.style.top = Math.random()*100 + "%";
+
+  s.style.animationDelay = Math.random()*3 + "s";
+
+  document.getElementById("stars").appendChild(s);
+
+}
+
+// หัวใจลอย
+
+for (let i=0; i<16; i++) {
+
+  let h = document.createElement("span");
+
+  h.className = "float";
+
+  h.textContent = ["♡","✦","♥","✧","🎀"][i%5];
+
+  h.style.left = Math.random()*100 + "%";
+
+  h.style.animationDuration = 12 + Math.random()*18 + "s";
+
+  h.style.animationDelay = -Math.random()*20 + "s";
+
+  h.style.fontSize = 15 + Math.random()*20 + "px";
+
+  document.getElementById("hearts").appendChild(h);
+
+}
+
+// เพิ่มช่องใส่รูปภาพ 6 รูป
+
+for (let i=1; i<=6; i++) {
+
+  let d = document.createElement("div");
+
+  d.className = "photo";
+
+  d.innerHTML = `
+
+    <label for="photo${i}">＋<br>เพิ่มรูปที่ ${i}</label>
+
+    <input id="photo${i}" type="file" accept="image/*">
+
+  `;
+
+  document.getElementById("photos").appendChild(d);
+
+  d.querySelector("input").addEventListener("change", e => {
+
+    let f = e.target.files[0];
+
+    if (!f) return;
+
+    let img = document.createElement("img");
+
+    img.src = URL.createObjectURL(f);
+
+    d.innerHTML = "";
+
+    d.appendChild(img);
+
+  });
+
+}
 
 </script>
 
